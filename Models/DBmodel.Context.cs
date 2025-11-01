@@ -26,6 +26,5 @@ namespace UserSignupLogin.Models
         }
     
         public virtual DbSet<TBLUserInfo> TBLUserInfoes { get; set; }
-        public virtual DbSet<SanPham> SanPhams { get; set; }
     }
 }

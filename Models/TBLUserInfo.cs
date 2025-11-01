@@ -11,11 +11,27 @@ namespace UserSignupLogin.Models
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+
     public partial class TBLUserInfo
     {
         public int IdUs { get; set; }
+        [Required(ErrorMessage ="This field is required")]
+        [Display(Name = "Username")]
         public string UsernameUs { get; set; }
+
+        
+        [Required(ErrorMessage = "This field is required")]
+        [Display(Name = "Password")]
+        [DataType(DataType.Password)]
         public string PasswordUs { get; set; }
+        
+        [Required(ErrorMessage = "This field is required")]
+        [Display(Name = "RePassword")]
+        [DataType(DataType.Password)]
+        [NotMapped] 
+        [Compare("PasswordUs",ErrorMessage ="Confirm password doesn't match, type again !")]
+        public string RePasswordUs { get; set; }
     }
 }

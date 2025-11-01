@@ -4,18 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="DBuserSignupLoginModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <EntityType Name="SanPham">
-          <Key>
-            <PropertyRef Name="MaSP" />
-          </Key>
-          <Property Name="MaSP" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="TenSP" Type="nvarchar" MaxLength="200" Nullable="false" />
-          <Property Name="LoaiSP" Type="nvarchar" MaxLength="100" />
-          <Property Name="GiaBan" Type="decimal" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="SoLuong" Type="int" />
-          <Property Name="MoTa" Type="nvarchar(max)" />
-        </EntityType>
+      <Schema Namespace="DBuserSignupLoginModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="TBLUserInfo">
           <Key>
             <PropertyRef Name="IdUs" />
@@ -25,10 +14,10 @@
           <Property Name="PasswordUs" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityContainer Name="DBuserSignupLoginModelStoreContainer">
-          <EntitySet Name="SanPham" EntityType="Self.SanPham" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBLUserInfo" EntityType="Self.TBLUserInfo" Schema="dbo" store:Type="Tables" />
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="DBuserSignupLoginModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -42,19 +31,7 @@
         </EntityType>
         <EntityContainer Name="DBuserSignupLoginEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="TBLUserInfoes" EntityType="Self.TBLUserInfo" />
-          <EntitySet Name="SanPhams" EntityType="DBuserSignupLoginModel.SanPham" />
         </EntityContainer>
-        <EntityType Name="SanPham">
-          <Key>
-            <PropertyRef Name="MaSP" />
-          </Key>
-          <Property Name="MaSP" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TenSP" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="LoaiSP" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="GiaBan" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
-          <Property Name="SoLuong" Type="Int32" />
-          <Property Name="MoTa" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -67,18 +44,6 @@
                 <ScalarProperty Name="IdUs" ColumnName="IdUs" />
                 <ScalarProperty Name="UsernameUs" ColumnName="UsernameUs" />
                 <ScalarProperty Name="PasswordUs" ColumnName="PasswordUs" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="SanPhams">
-            <EntityTypeMapping TypeName="DBuserSignupLoginModel.SanPham">
-              <MappingFragment StoreEntitySet="SanPham">
-                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
-                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
-                <ScalarProperty Name="GiaBan" ColumnName="GiaBan" />
-                <ScalarProperty Name="LoaiSP" ColumnName="LoaiSP" />
-                <ScalarProperty Name="TenSP" ColumnName="TenSP" />
-                <ScalarProperty Name="MaSP" ColumnName="MaSP" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
