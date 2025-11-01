@@ -1,0 +1,98 @@
+@model UserSignupLogin.Models.TBLUserInfo
+
+@{
+    ViewBag.Title = "Xóa Người Dùng";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">⚠️ Xác Nhận Xóa Người Dùng</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        <strong>⚠️ Cảnh báo:</strong> Bạn sắp xóa người dùng này. Hành động này không thể hoàn tác!
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-5">
+                            <strong>ID Người dùng:</strong>
+                        </dt>
+                        <dd class="col-sm-7">
+                            @Model.IdUs
+                        </dd>
+
+                        <dt class="col-sm-5">
+                            <strong>Tên đăng nhập:</strong>
+                        </dt>
+                        <dd class="col-sm-7">
+                            @Model.UsernameUs
+                        </dd>
+
+                        @if (Session["IdUsSS"] != null && Session["IdUsSS"].ToString() == Model.IdUs.ToString())
+                        {
+                            <div class="col-12 mt-3">
+                                <div class="alert alert-info" role="alert">
+                                    <strong>ℹ️ Lưu ý:</strong> Đây là tài khoản của bạn. Bạn sẽ bị đăng xuất sau khi xóa.
+                                </div>
+                            </div>
+                        }
+                    </dl>
+
+                    @using (Html.BeginForm("DeleteUser", "Home", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.IdUs)
+
+                        <div class="form-group mt-4">
+                            <div class="btn-group w-100" role="group">
+                                <input type="submit" value="🗑️ Xác nhận xóa" class="btn btn-danger" onclick="return confirm('Bạn có CHẮC CHẮN muốn xóa người dùng này? Hành động này không thể hoàn tác!');" />
+                                @Html.ActionLink("❌ Hủy", "ListUsers", null, new { @class = "btn btn-secondary" })
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+
+    .card.border-danger {
+        border: 2px solid #dc3545 !important;
+    }
+
+    .card-header {
+        border-radius: 10px 10px 0 0;
+        padding: 20px;
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+    dt {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    dd {
+        color: #212529;
+    }
+
+    .btn-group .btn {
+        margin-right: 10px;
+    }
+
+    .btn-group.w-100 .btn:last-child {
+        margin-right: 0;
+    }
+</style>
+

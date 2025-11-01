@@ -1,0 +1,108 @@
+@model UserSignupLogin.Models.SanPham
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm - " + Model.TenSP;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12 mb-3">
+            @* Cách 1: Sử dụng Html.ActionLink để tạo link navigate *@
+            @Html.ActionLink("← Quay lại danh sách sản phẩm", "Index", "Home", null, new { @class = "btn btn-outline-secondary" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-img-wrapper" style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="d-flex align-items-center justify-content-center h-100">
+                        <span style="font-size: 8rem; opacity: 0.8;">📦</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title mb-3">@Model.TenSP</h2>
+                    
+                    <div class="mb-3">
+                        <span class="badge bg-secondary fs-6">@(Model.LoaiSP ?? "Không phân loại")</span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="text-danger fw-bold">@Model.GiaBan.ToString("N0") VNĐ</h3>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h5>Mô tả sản phẩm:</h5>
+                        <p class="text-muted">@(string.IsNullOrEmpty(Model.MoTa) ? "Sản phẩm chất lượng cao" : Model.MoTa)</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h5>Thông tin sản phẩm:</h5>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Mã sản phẩm:</th>
+                                <td>@Model.MaSP</td>
+                            </tr>
+                            <tr>
+                                <th>Số lượng còn lại:</th>
+                                <td>
+                                    @if (Model.SoLuong > 0)
+                                    {
+                                        <span class="badge bg-success">Còn @Model.SoLuong sản phẩm</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Hết hàng</span>
+                                    }
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        @if (Model.SoLuong > 0)
+                        {
+                            <button class="btn btn-primary btn-lg" onclick="addToCart(@Model.MaSP)">
+                                🛒 Thêm vào giỏ hàng
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary btn-lg" disabled>
+                                ❌ Sản phẩm đã hết hàng
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 15px;
+    }
+    
+    .card-img-wrapper {
+        border-radius: 15px 15px 0 0;
+    }
+    
+    .card-body {
+        padding: 2rem;
+    }
+</style>
+
+<script>
+    function addToCart(maSP) {
+        alert('Đã thêm sản phẩm mã ' + maSP + ' vào giỏ hàng!');
+        // TODO: Implement add to cart functionality
+    }
+</script>
+

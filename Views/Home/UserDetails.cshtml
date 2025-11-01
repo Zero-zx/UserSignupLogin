@@ -1,0 +1,84 @@
+@model UserSignupLogin.Models.TBLUserInfo
+
+@{
+    ViewBag.Title = "Chi Tiết Người Dùng";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">👤 Chi Tiết Người Dùng</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">
+                            <strong>ID Người dùng:</strong>
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.IdUs
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            <strong>Tên đăng nhập:</strong>
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.UsernameUs
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            <strong>Mật khẩu:</strong>
+                        </dt>
+                        <dd class="col-sm-8">
+                            <span class="text-muted">••••••••</span>
+                            <small class="text-muted">(@Model.PasswordUs.Length ký tự)</small>
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="btn-group" role="group">
+                        @Html.ActionLink("✏️ Sửa", "EditUser", new { id = Model.IdUs }, new { @class = "btn btn-warning" })
+                        @Html.ActionLink("🗑️ Xóa", "DeleteUser", new { id = Model.IdUs }, new { @class = "btn btn-danger", onclick = "return confirm('Bạn có chắc chắn muốn xóa người dùng này?');" })
+                        @Html.ActionLink("← Quay lại danh sách", "ListUsers", null, new { @class = "btn btn-secondary" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+
+    .card-header {
+        border-radius: 10px 10px 0 0;
+        padding: 20px;
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+    .card-footer {
+        border-radius: 0 0 10px 10px;
+        padding: 20px;
+    }
+
+    dt {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    dd {
+        color: #212529;
+    }
+
+    .btn-group .btn {
+        margin-right: 10px;
+    }
+</style>
+
